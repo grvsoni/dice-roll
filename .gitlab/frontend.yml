@@ -1,0 +1,21 @@
+include:
+  - local: .gitlab/publish.yml
+
+stages:
+  - test
+  - publish
+
+frontend-test:
+  stage: test
+  image: node:18-alpine
+  script:
+    - cd frontend
+    - npm ci
+    - npm run build
+
+frontend-publish:
+  extends: .publish
+  needs: [frontend-test]
+  variables:
+    IMAGE: grvsoni/dice-roll-frontend
+    CONTEXT: frontend

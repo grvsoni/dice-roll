@@ -1,0 +1,22 @@
+stages:
+  - triggers
+
+backend:
+  stage: triggers
+  trigger:
+    include: .gitlab/backend.yml
+    strategy: depend
+  rules:
+    - if: $PIPELINE == "frontend"
+      when: never
+    - when: always
+
+frontend:
+  stage: triggers
+  trigger:
+    include: .gitlab/frontend.yml
+    strategy: depend
+  rules:
+    - if: $PIPELINE == "backend"
+      when: never
+    - when: always
