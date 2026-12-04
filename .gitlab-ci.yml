@@ -6,6 +6,9 @@ backend:
   trigger:
     include: .gitlab/backend.yml
     strategy: depend
+    forward:
+      yaml_variables: true
+      pipeline_variables: true
   rules:
     - if: $PIPELINE == "frontend"
       when: never
@@ -16,6 +19,9 @@ frontend:
   trigger:
     include: .gitlab/frontend.yml
     strategy: depend
+    forward:
+      yaml_variables: true
+      pipeline_variables: true
   rules:
     - if: $PIPELINE == "backend"
       when: never

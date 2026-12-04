@@ -36,7 +36,7 @@ Frontend:
 1. `npm run build` typechecks and builds the Vite app.
 2. The frontend image is pushed as `grvsoni/dice-roll-frontend:<commit>` and `grvsoni/dice-roll-frontend:latest`.
 
-Both publish jobs extend `.gitlab/publish.yml`. They need two masked CI/CD variables: `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. The runner must allow Docker-in-Docker (`privileged = true`).
+Both publish jobs extend `.gitlab/publish.yml`. They need two masked CI/CD variables: `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. The parent trigger forwards those variables into each child pipeline. The runner must allow Docker-in-Docker (`privileged = true`).
 
 ## Kubernetes (Rancher Desktop)
 
